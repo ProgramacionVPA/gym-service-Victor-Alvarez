@@ -7,7 +7,7 @@ data class Client(
     val name: String,
     val email: String,
     val phone: String,
-    val ci: String, // Cédula
+    val ci: String,
 
     @OneToMany(mappedBy = "client")
     val memberships: List<Membership> = emptyList()

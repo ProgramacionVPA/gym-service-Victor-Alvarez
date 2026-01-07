@@ -6,6 +6,6 @@ import java.time.LocalDateTime
 data class PaymentResponse(
     val id: Long,
     val amount: Double,
-    @JsonProperty("membership_id") val membershipId: Long, // <--- Faltaba esto
+    @JsonProperty("membership_id") val membershipId: Long,
     @JsonProperty("created_at") val createdAt: LocalDateTime
 )

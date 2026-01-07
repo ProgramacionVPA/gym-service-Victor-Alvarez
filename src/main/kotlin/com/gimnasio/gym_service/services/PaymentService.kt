@@ -15,7 +15,7 @@ class PaymentService(
     private val membershipRepo: MembershipRepository,
     private val mapper: PaymentMapper
 ) {
-    // CAMBIO DE NOMBRE: de 'register' a 'registerPayment' para que coincida con el test
+
     fun registerPayment(req: PaymentRequest): PaymentResponse {
         val membership = membershipRepo.findById(req.membershipId)
             .orElseThrow { ResourceNotFoundException("Membership not found") }

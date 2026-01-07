@@ -11,8 +11,8 @@ class MembershipMapper {
             clientName = entity.client.name,
             typeName = entity.membershipType.name,
             status = entity.status,
-            price = entity.membershipType.price, // <--- Agregamos mapeo
-            startDate = entity.startDate,        // <--- Agregamos mapeo
+            price = entity.membershipType.price,
+            startDate = entity.startDate,
             endDate = entity.endDate,
             createdAt = entity.createdAt
         )

@@ -24,8 +24,6 @@ class MembershipServiceTest {
     private lateinit var typeRepo: MembershipTypeRepository
     private lateinit var auditRepo: MembershipAuditRepository
     private lateinit var mapper: MembershipMapper
-
-    // QUITAMOS paymentRepo PORQUE TU SERVICIO NO LO USA EN EL CONSTRUCTOR
     private lateinit var service: MembershipService
 
     @BeforeEach
@@ -35,8 +33,6 @@ class MembershipServiceTest {
         typeRepo = mock(MembershipTypeRepository::class.java)
         auditRepo = mock(MembershipAuditRepository::class.java)
         mapper = mock(MembershipMapper::class.java)
-
-        // CORRECCIÓN: Quitamos paymentRepo de aquí. Ahora coincide con tu clase real.
         service = MembershipService(membershipRepo, clientRepo, typeRepo, auditRepo, mapper)
     }
 
@@ -133,7 +129,7 @@ class MembershipServiceTest {
         val membership = Membership(mockClient, mockType, start, start, "ACTIVE").apply { id = 1L }
         val list = listOf(membership)
 
-        // CORRECCIÓN VITAL: Agregamos '?: LocalDate.now()' para evitar el error de Mockito
+        // '?: LocalDate.now()' para evitar el error de Mockito
         `when`(membershipRepo.findExpiringMemberships(
             any(LocalDate::class.java) ?: LocalDate.now(),
             any(LocalDate::class.java) ?: LocalDate.now()

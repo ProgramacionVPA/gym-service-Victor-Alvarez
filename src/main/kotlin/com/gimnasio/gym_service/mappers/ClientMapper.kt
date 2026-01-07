@@ -10,7 +10,7 @@ class ClientMapper {
             id = entity.id,
             name = entity.name,
             email = entity.email,
-            phone = entity.phone, // <--- Agregamos mapeo
+            phone = entity.phone,
             ci = entity.ci,
             createdAt = entity.createdAt
         )

@@ -10,6 +10,5 @@ import org.springframework.web.bind.annotation.*
 class PaymentController(private val service: PaymentService) {
 
     @PostMapping
-    // CORRECCIÓN: Ahora llamamos a 'registerPayment', que es el nombre correcto en el servicio
     fun create(@RequestBody req: PaymentRequest) = ResponseEntity.ok(service.registerPayment(req))
 }

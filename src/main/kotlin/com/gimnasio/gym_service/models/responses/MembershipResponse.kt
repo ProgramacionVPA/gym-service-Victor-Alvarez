@@ -10,7 +10,7 @@ data class MembershipResponse(
     @JsonProperty("type_name") val typeName: String,
     val status: String,
     val price: Double,
-    @JsonProperty("start_date") val startDate: LocalDate, // <--- Faltaba esto
+    @JsonProperty("start_date") val startDate: LocalDate,
     @JsonProperty("end_date") val endDate: LocalDate,
     @JsonProperty("created_at") val createdAt: LocalDateTime
 )

@@ -9,7 +9,7 @@ class PaymentMapper {
         return PaymentResponse(
             id = entity.id,
             amount = entity.amount,
-            membershipId = entity.membership.id, // <--- Agregamos mapeo
+            membershipId = entity.membership.id,
             createdAt = entity.createdAt
         )
     }

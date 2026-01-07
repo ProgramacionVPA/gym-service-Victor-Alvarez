@@ -1,0 +1,17 @@
+version: '3.8'
+
+services:
+  gym_db:
+    image: postgres:15-alpine
+    container_name: gym_postgres_compose
+    environment:
+      - POSTGRES_USER=postgres
+      - POSTGRES_PASSWORD=admin
+      - POSTGRES_DB=gymdb  # <--- ¡ESTO crea la base de datos automáticamente!
+    ports:
+      - "5433:5432"        # Mapeamos el 5433 de tu PC al 5432 de Docker
+    volumes:
+      - postgres_gym_data:/var/lib/postgresql/data
+
+volumes:
+  postgres_gym_data:
